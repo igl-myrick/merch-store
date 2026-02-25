@@ -10,7 +10,7 @@ function ItemList(props) {
         <Item
           whenItemClicked={props.onItemSelection}
           name={item.name}
-          color={item.name}
+          color={item.color}
           description={item.description}
           id={item.id}
           key={item.id}/>
