@@ -2,11 +2,11 @@ import React from "react";
 import PropTypes from "prop-types";
 
 function ReusableForm(props) {
-  const { submissionHandler, buttonText } = props;
+  const { formSubmissionHandler, buttonText } = props;
 
   return (
     <React.Fragment>
-      <form onSubmit={submissionHandler}>
+      <form onSubmit={formSubmissionHandler}>
         <input
           type="text"
           name="name"
