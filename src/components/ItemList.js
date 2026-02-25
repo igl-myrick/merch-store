@@ -6,7 +6,7 @@ function ItemList(props) {
   return (
     <React.Fragment>
       <hr/>
-      {props.ItemList.map((item) => 
+      {props.itemList.map((item) => 
         <Item
           whenItemClicked={props.onItemSelection}
           name={item.name}
