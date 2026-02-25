@@ -3,9 +3,11 @@ import PropTypes from "prop-types";
 import ReusableForm from "./ReusableForm";
 
 function EditItemForm(props) {
+  const { item, onItemEdit } = props;
+
   function handleEditItemFormSubmission(event) {
     event.preventDefault();
-    props.onItemEdit({
+    onItemEdit({
       name: event.target.name.value,
       color: event.target.color.value,
       description: event.target.description.value,
