@@ -18,6 +18,14 @@ function ReusableForm(props) {
         <textarea
           name="description"
           placeholder="Description"/>
+        <input
+          type="number"
+          name="price"
+          placeholder="Price"/>
+        <input
+          type="number"
+          name="stock"
+          placeholder="Stock"/>
         <button type="submit">{buttonText}</button>
       </form>
     </React.Fragment>

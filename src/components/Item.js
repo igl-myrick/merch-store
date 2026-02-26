@@ -7,6 +7,7 @@ function Item(props) {
       <div onClick={() => props.whenItemClicked(props.id)}>
         <h3>{props.name} - {props.color}</h3>
         <p>{props.description}</p>
+        <p><em>${props.price}</em> - Stock: <em>{props.stock}</em></p>
       </div>
     </React.Fragment>
   );

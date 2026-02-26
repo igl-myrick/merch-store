@@ -10,6 +10,8 @@ function NewItemForm(props) {
       name: event.target.name.value,
       color: event.target.color.value,
       description: event.target.description.value,
+      price: event.target.price.value,
+      stock: event.target.stock.value,
       id: v4()
     });
   }

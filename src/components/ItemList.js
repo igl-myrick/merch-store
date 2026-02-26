@@ -12,6 +12,8 @@ function ItemList(props) {
           name={item.name}
           color={item.color}
           description={item.description}
+          price={item.price}
+          stock={item.stock}
           id={item.id}
           key={item.id}/>
       )}
