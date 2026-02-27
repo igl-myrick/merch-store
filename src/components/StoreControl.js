@@ -59,9 +59,7 @@ function StoreControl() {
   }
 
   const handleRestockingItem = () => {
-    if (parseInt(selectedItem.stock) === 0) {
-      setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) + 5});
-    }
+    setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) + 5});
   }
 
   let currentlyVisibleState = null;
