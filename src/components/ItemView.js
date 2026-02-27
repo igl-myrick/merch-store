@@ -9,10 +9,10 @@ function ItemView(props) {
       <h1>Item Details</h1>
       <h3>{item.name} - {item.color}</h3>
       <p>{item.description}</p>
-      <p><em>${props.price}</em> - Stock: <em>{props.stock}</em></p>
+      <p><em>${item.price}</em> - Stock: <em>{item.stock}</em></p>
+      <hr/>
       <button onClick={onClickingEdit}>Edit Item</button>
       <button onClick={() => onClickingDelete(item.id)}>Delete Item</button>
-      <hr/>
     </React.Fragment>
   );
 }
