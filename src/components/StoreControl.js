@@ -51,6 +51,23 @@ function StoreControl() {
     setSelectedItem(null);
   }
 
+  const handleBuyingItem = (item, btn) => {
+    if (parseInt(item.stock) > 0) {
+      return item.stock = parseInt(item.stock) - 1;
+    } else {
+      return btn.setAttribute("disabled", "disabled");
+    }
+  }
+
+  const handleStockingItem = (item, btn) => {
+    if (parseInt(item.stock) === 0) {
+      btn.removeAttribute("disabled");
+      item.stock = 5;
+    } else {
+      item.stock = parseInt(item.stock) + 5;
+    }
+  }
+
   let currentlyVisibleState = null;
   let buttonText = null;
 
