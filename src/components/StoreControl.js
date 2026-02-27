@@ -51,20 +51,16 @@ function StoreControl() {
     setSelectedItem(null);
   }
 
-  const handleBuyingItem = (item, btn) => {
-    if (parseInt(item.stock) > 0) {
-      return item.stock = parseInt(item.stock) - 1;
-    } else {
-      return btn.setAttribute("disabled", "disabled");
+  const handleBuyingItem = () => {
+    console.log(selectedItem);
+    if (parseInt(selectedItem.stock) > 0) {
+      setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) - 1});
     }
   }
 
-  const handleStockingItem = (item, btn) => {
-    if (parseInt(item.stock) === 0) {
-      btn.removeAttribute("disabled");
-      item.stock = 5;
-    } else {
-      item.stock = parseInt(item.stock) + 5;
+  const handleRestockingItem = () => {
+    if (parseInt(selectedItem.stock) === 0) {
+      setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) + 5});
     }
   }
 
@@ -84,6 +80,8 @@ function StoreControl() {
         item={selectedItem}
         onClickingDelete={handleItemDeletion}
         onClickingEdit={handleEditClick}
+        onClickingBuy={handleBuyingItem}
+        onClickingRestock={handleRestockingItem}
       />;
     buttonText = "Return to Item List";
   } else if (formVisibleOnPage) {
