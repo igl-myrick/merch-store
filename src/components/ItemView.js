@@ -10,7 +10,7 @@ function ItemView(props) {
       <h3>{item.name} - {item.color}</h3>
       <p>{item.description}</p>
       <p><em>${item.price}</em> - Stock: <em>{item.stock}</em></p>
-      <button onClick={() => onClickingBuy(item)}>Buy Item</button>
+      <button id={item.id} onClick={() => onClickingBuy(item)}>Buy Item</button>
       <hr/>
       <button onClick={onClickingEdit}>Edit Item</button>
       <button onClick={() => onClickingDelete(item.id)}>Delete Item</button>
