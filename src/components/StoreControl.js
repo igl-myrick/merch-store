@@ -52,14 +52,26 @@ function StoreControl() {
   }
 
   const handleBuyingItem = () => {
-    console.log(selectedItem);
-    if (parseInt(selectedItem.stock) > 0) {
+    if (parseInt(selectedItem.stock) > 1) {
+      setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) - 1});
+    } else {
+      toggleBtn();
       setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) - 1});
     }
   }
 
   const handleRestockingItem = () => {
-    setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) + 5});
+    if (parseInt(selectedItem.stock) === 0) {
+      toggleBtn();
+      setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) + 5});
+    } else {
+      setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) + 5});
+    }
+  }
+
+  const toggleBtn = () => {
+    const btn = document.getElementById(selectedItem.id);
+    btn.toggleAttribute("disabled");
   }
 
   let currentlyVisibleState = null;
