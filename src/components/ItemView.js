@@ -7,6 +7,7 @@ function ItemView(props) {
   return (
     <React.Fragment>
       <h1>Item Details</h1>
+      <img src={props.checkColor(item.color)} alt={`${item.color} jersey`}/>
       <h3>{item.name} - {item.color}</h3>
       <p>{item.description}</p>
       <p><em>${item.price}</em> - Stock: <em>{item.stock}</em></p>
