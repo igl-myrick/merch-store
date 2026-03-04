@@ -5,9 +5,9 @@ import PropTypes from "prop-types";
 function ItemList(props) {
   return (
     <React.Fragment>
-      <hr/>
       {props.itemList.map((item) => 
         <Item
+          imgSrc={props.checkColor(item.color)}
           whenItemClicked={props.onItemSelection}
           name={item.name}
           color={item.color}
