@@ -133,8 +133,10 @@ function StoreControl() {
 
   return (
     <React.Fragment>
-      {currentlyVisibleState}
-      <button onClick={handleClick}>{buttonText}</button>
+      <div class="row justify-content-center">
+        {currentlyVisibleState}
+        <button onClick={handleClick}>{buttonText}</button>
+      </div>
     </React.Fragment>
   );
 }
