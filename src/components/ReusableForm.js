@@ -13,11 +13,11 @@ function ReusableForm(props) {
           placeholder="Item Name"/>
         <select required name="color" id="color">
           <option value="">Choose a color</option>
-          <option value="blue">Blue</option>
-          <option value="green">Green</option>
-          <option value="orange">Orange</option>
-          <option value="red">Red</option>
-          <option value="striped">Striped</option>
+          <option value="Blue">Blue</option>
+          <option value="Green">Green</option>
+          <option value="Orange">Orange</option>
+          <option value="Red">Red</option>
+          <option value="Striped">Striped</option>
         </select>
         <textarea
           name="description"
