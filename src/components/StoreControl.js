@@ -3,6 +3,11 @@ import NewItemForm from "./NewItemForm";
 import EditItemForm from "./EditItemForm";
 import ItemList from "./ItemList";
 import ItemView from "./ItemView";
+import BlueJersey from "../img/blue-jersey.jpg";
+import GreenJersey from "../img/green-jersey.jpg";
+import OrangeJersey from "../img/orange-jersey.jpg";
+import RedJersey from "../img/red-jersey.jpg";
+import StripedJersey from "../img/striped-jersey.jpg";
 
 function StoreControl() {
   const [formVisibleOnPage, setFormVisibleOnPage] = useState(false);
@@ -74,6 +79,21 @@ function StoreControl() {
     btn.toggleAttribute("disabled");
   }
 
+  const checkColor = (color) => {
+    switch (color) {
+      case "Blue":
+        return BlueJersey;
+      case "Green":
+        return GreenJersey;
+      case "Orange":
+        return OrangeJersey;
+      case "Red":
+        return RedJersey;
+      case "Striped":
+        return StripedJersey;
+    }
+  };
+
   let currentlyVisibleState = null;
   let buttonText = null;
 
@@ -92,6 +112,7 @@ function StoreControl() {
         onClickingEdit={handleEditClick}
         onClickingBuy={handleBuyingItem}
         onClickingRestock={handleRestockingItem}
+        checkColor={checkColor}
       />;
     buttonText = "Return to Item List";
   } else if (formVisibleOnPage) {
@@ -105,6 +126,7 @@ function StoreControl() {
       <ItemList
         itemList={mainItemList}
         onItemSelection={handleChangingSelectedItem}
+        checkColor={checkColor}
       />;
     buttonText = "Add Item";
   }
