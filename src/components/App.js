@@ -5,10 +5,7 @@ import StoreControl from "./StoreControl";
 function App() {
   return (
     <React.Fragment>
-      <div class="container">
-        <Header/>
-        <StoreControl/>
-      </div>
+      <StoreControl/>
     </React.Fragment>
   )
 }
