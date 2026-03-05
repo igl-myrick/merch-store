@@ -3,6 +3,7 @@ import NewItemForm from "./NewItemForm";
 import EditItemForm from "./EditItemForm";
 import ItemList from "./ItemList";
 import ItemView from "./ItemView";
+import Header from "./Header";
 import BlueJersey from "../img/blue-jersey.jpg";
 import GreenJersey from "../img/green-jersey.jpg";
 import OrangeJersey from "../img/orange-jersey.jpg";
@@ -133,9 +134,11 @@ function StoreControl() {
 
   return (
     <React.Fragment>
-      <div class="row justify-content-center">
-        {currentlyVisibleState}
-        <button onClick={handleClick}>{buttonText}</button>
+      <div class="container">
+        <Header handleClick={handleClick} buttonText={buttonText}/>
+        <div class="row justify-content-center">
+          {currentlyVisibleState}
+        </div>
       </div>
     </React.Fragment>
   );
