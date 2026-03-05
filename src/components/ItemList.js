@@ -5,13 +5,13 @@ import PropTypes from "prop-types";
 function ItemList(props) {
   const colStyle = {
     maxWidth: "33%",
-    padding: "2.5%"
+    padding: "1.25%"
   }
 
   return (
     <React.Fragment>
       {props.itemList.map((item) => 
-        <div style={colStyle}>
+        <div style={colStyle} key={item.id}>
           <Item
             imgSrc={props.checkColor(item.color)}
             whenItemClicked={props.onItemSelection}
@@ -20,8 +20,7 @@ function ItemList(props) {
             description={item.description}
             price={item.price}
             stock={item.stock}
-            id={item.id}
-            key={item.id}/>
+            id={item.id}/>
         </div>
       )}
     </React.Fragment>
