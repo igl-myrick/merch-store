@@ -125,12 +125,16 @@ function StoreControl() {
       />;
     buttonText = "Return to Item List";
   } else {
-    currentlyVisibleState =
-      <ItemList
-        itemList={mainItemList}
-        onItemSelection={handleChangingSelectedItem}
-        checkColor={checkColor}
-      />;
+    if (mainItemList.length > 0) {
+      currentlyVisibleState =
+        <ItemList
+          itemList={mainItemList}
+          onItemSelection={handleChangingSelectedItem}
+          checkColor={checkColor}
+        />;
+    } else {
+      currentlyVisibleState = <p class="text-center fst-italic">No items yet...</p>
+    }
     buttonText = "Add Item";
   }
 
