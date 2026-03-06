@@ -14,8 +14,9 @@ function Item(props) {
   }
 
   const textAreaStyles = {
-    padding: "12px",
-    paddingLeft: "20px"
+    padding: "4%",
+    paddingLeft: "8%",
+    overflowX: "hidden"
   }
 
   return (
