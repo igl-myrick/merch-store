@@ -92,6 +92,8 @@ function StoreControl() {
         return RedJersey;
       case "Striped":
         return StripedJersey;
+      default:
+        return StripedJersey;
     }
   };
 
