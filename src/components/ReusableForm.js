@@ -8,12 +8,16 @@ function ReusableForm(props) {
   return (
     <React.Fragment>
       <form class="col-md-4" style={formStyles} onSubmit={formSubmissionHandler}>
-        <input
-          class="form-control mb-3"
-          type="text"
-          name="name"
-          placeholder="Item Name"
-          required/>
+        <div class="input-group mb-3">
+          <input
+            class="form-control"
+            type="text"
+            name="name"
+            placeholder="Item Name"
+            maxLength={12}
+            required/>
+          <span class="input-group-text">Max Length: 12</span>
+        </div>
 
         <select class="form-select mb-3" required name="color" id="color">
           <option value="">Choose a color</option>
@@ -24,17 +28,23 @@ function ReusableForm(props) {
           <option value="Striped">Striped</option>
         </select>
 
-        <textarea
-          class="form-control mb-3"
-          name="description"
-          placeholder="Description"
-          required/>
+
+        <div class="input-group mb-3">
+          <textarea
+            class="form-control"
+            name="description"
+            placeholder="Description"
+            maxLength={36}
+            required/>
+          <span class="input-group-text">Max Length: 36</span>
+        </div>
 
         <input
           class="form-control mb-3"
           type="number"
           name="price"
           placeholder="Price"
+          max={9999}
           required/>
           
         <input
@@ -42,6 +52,7 @@ function ReusableForm(props) {
           type="number"
           name="stock"
           placeholder="Stock"
+          max={9999}
           required/>
           
         <button class="btn btn-outline-secondary" type="submit">{buttonText}</button>
