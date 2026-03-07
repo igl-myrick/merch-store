@@ -57,12 +57,22 @@ function StoreControl() {
     setSelectedItem(null);
   }
 
+  const handleUpdateStock = () => {
+    const editedItemList = mainItemList.map(item =>
+      item.id === selectedItem.id ? selectedItem : item
+    );
+    setMainItemList(editedItemList);
+  }
+
   const handleBuyingItem = () => {
     if (parseInt(selectedItem.stock) > 1) {
       setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) - 1});
+      console.log(selectedItem);
+      handleUpdateStock();
     } else {
       toggleBtn();
       setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) - 1});
+      handleUpdateStock();
     }
   }
 
@@ -70,8 +80,10 @@ function StoreControl() {
     if (parseInt(selectedItem.stock) === 0) {
       toggleBtn();
       setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) + 5});
+      handleUpdateStock();
     } else {
       setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) + 5});
+      handleUpdateStock();
     }
   }
 
