@@ -17,10 +17,10 @@ function Header(props) {
 
   return (
     <React.Fragment>
-      <div class="row">
-        <h1 class="col" style={textStyles}>Merch Store</h1>
-        <div class="col">
-          <button class="btn btn-primary" onClick={handleClick} style={buttonStyles}>{buttonText}</button>
+      <div className="row">
+        <h1 className="col" style={textStyles}>Merch Store</h1>
+        <div className="col">
+          <button className="btn btn-primary" onClick={handleClick} style={buttonStyles}>{buttonText}</button>
         </div>
       </div>
       <hr/>

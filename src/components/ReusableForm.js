@@ -7,19 +7,19 @@ function ReusableForm(props) {
 
   return (
     <React.Fragment>
-      <form class="col-md-4" style={formStyles} onSubmit={formSubmissionHandler}>
-        <div class="input-group mb-3">
+      <form className="col-md-4" style={formStyles} onSubmit={formSubmissionHandler}>
+        <div className="input-group mb-3">
           <input
-            class="form-control"
+            className="form-control"
             type="text"
             name="name"
             placeholder="Item Name"
             maxLength={12}
             required/>
-          <span class="input-group-text">Max Length: 12</span>
+          <span className="input-group-text">Max Length: 12</span>
         </div>
 
-        <select class="form-select mb-3" required name="color" id="color">
+        <select className="form-select mb-3" required name="color" id="color">
           <option value="">Choose a color</option>
           <option value="Blue">Blue</option>
           <option value="Green">Green</option>
@@ -29,18 +29,18 @@ function ReusableForm(props) {
         </select>
 
 
-        <div class="input-group mb-3">
+        <div className="input-group mb-3">
           <textarea
-            class="form-control"
+            className="form-control"
             name="description"
             placeholder="Description"
             maxLength={36}
             required/>
-          <span class="input-group-text">Max Length: 36</span>
+          <span className="input-group-text">Max Length: 36</span>
         </div>
 
         <input
-          class="form-control mb-3"
+          className="form-control mb-3"
           type="number"
           name="price"
           placeholder="Price"
@@ -48,14 +48,14 @@ function ReusableForm(props) {
           required/>
           
         <input
-          class="form-control mb-3"
+          className="form-control mb-3"
           type="number"
           name="stock"
           placeholder="Stock"
           max={9999}
           required/>
           
-        <button class="btn btn-outline-secondary" type="submit">{buttonText}</button>
+        <button className="btn btn-outline-secondary" type="submit">{buttonText}</button>
       </form>
     </React.Fragment>
   );
