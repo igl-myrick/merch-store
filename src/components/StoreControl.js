@@ -57,34 +57,34 @@ function StoreControl() {
     setSelectedItem(null);
   }
 
-  const handleUpdateStock = () => {
-    const editedItemList = mainItemList.map(item =>
-      item.id === selectedItem.id ? selectedItem : item
-    );
-    setMainItemList(editedItemList);
-  }
-
   const handleBuyingItem = () => {
-    if (parseInt(selectedItem.stock) > 1) {
-      setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) - 1});
-      console.log(selectedItem);
-      handleUpdateStock();
-    } else {
+    const parsedStock = parseInt(selectedItem.stock);
+    const updatedItem = {...selectedItem, stock: parsedStock - 1}
+    setSelectedItem(updatedItem);
+    
+    const editedItemList = mainItemList.map(item =>
+      item.id === updatedItem.id ? updatedItem : item
+    );
+
+    setMainItemList(editedItemList);
+
+    if (parsedStock === 1) {
       toggleBtn();
-      setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) - 1});
-      handleUpdateStock();
     }
-  }
+  };
 
   const handleRestockingItem = () => {
-    if (parseInt(selectedItem.stock) === 0) {
-      toggleBtn();
-      setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) + 5});
-      handleUpdateStock();
-    } else {
-      setSelectedItem({...selectedItem, stock: parseInt(selectedItem.stock) + 5});
-      handleUpdateStock();
-    }
+    const parsedStock = parseInt(selectedItem.stock);
+    const updatedItem = {...selectedItem, stock: parsedStock + 5}
+    setSelectedItem(updatedItem);
+
+    const editedItemList = mainItemList.map(item =>
+      item.id === updatedItem.id ? updatedItem : item
+    );
+
+    setMainItemList(editedItemList);
+
+    toggleBtn();
   }
 
   const toggleBtn = () => {
@@ -145,16 +145,16 @@ function StoreControl() {
           checkColor={checkColor}
         />;
     } else {
-      currentlyVisibleState = <p class="text-center fst-italic">No items yet...</p>
+      currentlyVisibleState = <p className="text-center fst-italic">No items yet...</p>
     }
     buttonText = "Add Item";
   }
 
   return (
     <React.Fragment>
-      <div class="container">
+      <div className="container">
         <Header handleClick={handleClick} buttonText={buttonText}/>
-        <div class="row justify-content-center">
+        <div className="row justify-content-center">
           {currentlyVisibleState}
         </div>
       </div>
